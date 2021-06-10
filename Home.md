@@ -1,34 +1,107 @@
 ### API 명세서
 
-### 1. [GET] 메인화명 상품 정보 불러오기
+### 1. [POST] 상품 등록
 
 - URL
 
-    `017.00.01:5000/api/Product`
+- PATH
+
+    `/api/NewProduct`
+
+- Request-Header
+
+    `Content-Type: application/json`
+
+- Request-Body
+
+    ```json
+    {
+         "name": "으악",
+         "image": "https://soptzigzag.s3.us-east-2.amazonaws.com/item3_1.png",
+         "price": 89000,
+          "shop": "호니샵",
+          "review_count": 15,
+          "discount": 10,
+          "satisfy": 55,
+          "category": "Onepiece"
+                }
+    ```
+
+- Response-Body
+
+    ```json
+    {
+        "_id": "60c19b4a393dd981984ef772",
+        "name": "으악",
+        "image": "https://soptzigzag.s3.us-east-2.amazonaws.com/item3_1.png",
+        "discount": 10,
+        "price": 89000,
+        "shop": "호니샵",
+        "review_count": 15,
+        "satisfy": 55,
+        "category": "Onepiece",
+        "date": "2021-06-10T04:55:38.052Z",
+        "__v": 0
+    }
+    ```
+
+- 성공
+
+    ```json
+    {
+        "_id": "60c1994d48b4403700490f16",
+        "name": "으악",
+        "image": "https://soptzigzag.s3.us-east-2.amazonaws.com/item3_1.png",
+        "discount": 10,
+        "price": 99000,
+        "shop": "호니샵",
+        "review_count": 15,
+        "satisfy": 55,
+        "category": "Onepiece",
+        "date": "2021-06-10T04:47:09.100Z",
+        "__v": 0
+    }
+    ```
+
+- 실패
+
+    ```json
+    Server Error
+    ```
+
+### 2. [GET] 메인화면 상품 정보 불러오기
+
+- URL
 
 - PATH
 
     `/api/Product`
 
-- 응답 바디
+- Request-Header
 
-    `name`: String
+    `Content-Type: application/json`
 
-    `image`: String
+- Response-Body
 
-    `discount`: Number
+    `_id` : String
 
-    `price`: Number
+    `name`: String, 상품 이름
 
-    `shop`: String
+    `image`: String, 상품이미지
 
-    `review_count`: Number
+    `discount`: Number, 할인률
 
-    `satisfy`: Number
+    `price`: Number, 가격
 
-    `category`: String
+    `shop`: String, 스토어 이름
 
-    `date`: Date
+    `review_count`: Number, 리뷰 개수
+
+    `satisfy`: Number, 좋아요 개수
+
+    `category`: String, 카테고리
+
+    `date`: Date, 등록 일
 
 - 성공
 
@@ -88,27 +161,31 @@
 
 ---
 
-### 2. [GET] 원피스 상품 정보 불러오기
+### 3. [GET] 원피스 상품 정보 불러오기
 
 - URL
-
-    `017.00.01:5000/api/Product/Onepiece`
 
 - PATH
 
     `/api/Product/Onepiece`
 
-- 응답 바디
+- Request-Header
 
-    `name`: String
+    `Content-type` : `application/json`
 
-    `image`: String
+- Response-Body
 
-    `discount`: Number
+    `_id` : String
 
-    `price`: Number
+    `name`: String, 상품 이름
 
-    `shop`: String
+    `image`: String, 상품이미지
+
+    `discount`: Number, 할인률
+
+    `price`: Number, 가격
+
+    `shop`: String, 스토어 이름
 
 - 성공
 
